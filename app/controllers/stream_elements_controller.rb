@@ -1,0 +1,24 @@
+class StreamElementsController < ApplicationController
+  def fish
+    if Random.rand >= ENV.fetch("SPECIAL_FISH_CHANCE", 0.1).to_f
+      fish_amount = Random.rand(100)
+      @fish = "#{fish_amount} fish"
+      FishCommand.create(sent_by: params[:username], amount: fish_amount, custom_fish: CustomFish.first)
+    else
+      random_offset = Random.rand(CustomFish.count - 1) + 1
+      custom_fish = CustomFish.order(id: :asc).offset(random_offset).first
+      FishCommand.create(sent_by: params[:username], amount: 1, custom_fish:)
+      @fish = custom_fish.answer
+    end
+  end
+
+  def total
+  end
+
+  def top
+    @top_fisher = FishCommand.select("sent_by, SUM(amount) AS total_amount")
+      .group(:sent_by)
+      .order("total_amount DESC")
+      .first
+  end
+end

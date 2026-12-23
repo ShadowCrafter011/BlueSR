@@ -1,0 +1,7 @@
+<h1 class="text-3xl text-center mt-5">You need to login to access this page</h1>
+<h2 class="text-xl mt-2 text-center"><%= flash.notice %></h2>
+<h2 class="text-xl text-red-600 mb-5 mt-2 text-center"><%= flash.alert %></h2>
+<%= form_with url: login_path, method: :post, class: "flex justify-center gap-2 flex-col sm:mx-0 mx-2 sm:flex-row" do |form| %>
+  <%= form.password_field :password, placeholder: "Enter password", class: "ring-0 focus:ring-0 outline-none border-b border-teal-600 md:min-w-100" %>
+  <%= form.submit value: "Login", class: "bg-teal-600 hover:bg-teal-700 transition-colors rounded px-5 py-1 cursor-pointer" %>
+<% end %>

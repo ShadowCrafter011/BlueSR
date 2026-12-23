@@ -10,5 +10,17 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "admin#index"
+
+  post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
+
+  get "login", to: "login#login_form", as: "login"
+  post "login", to: "login#login"
+  delete "logout", to: "login#logout", as: "logout"
+
+  scope "api", defaults: { format: :text } do
+    get "fish", to: "stream_elements#fish"
+    get "total", to: "stream_elements#total"
+    get "top", to: "stream_elements#top"
+  end
 end
