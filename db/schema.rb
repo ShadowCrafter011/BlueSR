@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_191743) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_002708) do
   create_table "custom_fishes", force: :cascade do |t|
     t.string "answer"
     t.datetime "created_at", null: false
@@ -24,6 +24,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_191743) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["custom_fish_id"], name: "index_fish_commands_on_custom_fish_id"
+    t.index ["sent_by"], name: "index_fish_commands_on_sent_by"
   end
 
   add_foreign_key "fish_commands", "custom_fishes"
