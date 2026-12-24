@@ -17,7 +17,7 @@
 <div class="flex justify-center">
   <div class="flex flex-col justify-center gap-2 mt-2 sm:max-w-100 grow sm:px-0 px-2">
     <%= form_with model: CustomFish.new, url: add_custom_fish_path, method: :post, class: "flex justify-center gap-2 flex-col sm:flex-row" do |form| %>
-      <%= form.text_field :answer, placeholder: "Add another fish here", class: "ring-0 focus:ring-0 outline-none grow" %>
+      <%= form.text_field :answer, placeholder: "Type here to add a custom fish", class: "ring-0 focus:ring-0 outline-none grow" %>
       <%= form.submit value: "Save", class: "bg-teal-600 hover:bg-teal-700 transition-colors rounded px-5 py-1 cursor-pointer" %>
     <% end %>
     <% CustomFish.order(id: :asc).each do |fish| %>
