@@ -1,5 +1,7 @@
 class StreamElementsController < ApplicationController
   def fish
+    return head :no_content if [ "$(sender)", "$(sender))", "$" ].include?(params[:username])
+
     if Random.rand >= ENV.fetch("SPECIAL_FISH_CHANCE", 0.1).to_f
       fish_amount = Random.rand(100)
       @fish = "#{fish_amount} fish"
