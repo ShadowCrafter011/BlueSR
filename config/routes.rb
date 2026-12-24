@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   root "admin#index"
 
   post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
+  delete "remove/:custom_fish_id", to: "admin#remove_custom_fish", as: "remove_custom_fish"
 
   get "login", to: "login#login_form", as: "login"
   post "login", to: "login#login"
