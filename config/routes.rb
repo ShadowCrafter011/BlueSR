@@ -15,12 +15,14 @@ Rails.application.routes.draw do
   post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
   delete "remove/:custom_fish_id", to: "admin#remove_custom_fish", as: "remove_custom_fish"
 
+  resources :amount_trolls, only: %i[create destroy]
+
   get "login", to: "login#login_form", as: "login"
   post "login", to: "login#login"
   delete "logout", to: "login#logout", as: "logout"
 
   scope "api", defaults: { format: :text } do
-    get "fish", to: "stream_elements#fish"
+    get "fish", to: "stream_elements#fish", as: "api_fish"
     get "total", to: "stream_elements#total"
     get "top", to: "stream_elements#top"
   end

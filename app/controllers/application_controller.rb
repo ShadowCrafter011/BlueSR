@@ -4,4 +4,8 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  def require_login!
+    redirect_to login_path unless session[:logged_in] == "1"
+  end
 end

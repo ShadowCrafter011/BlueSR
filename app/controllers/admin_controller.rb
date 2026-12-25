@@ -19,11 +19,6 @@ class AdminController < ApplicationController
     redirect_to root_path
   end
 
-  private
-  def require_login!
-    redirect_to login_path unless session[:logged_in] == "1"
-  end
-
   def custom_fish_params
     params.require(:custom_fish).permit(:answer)
   end
