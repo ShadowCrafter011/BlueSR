@@ -5,7 +5,8 @@ class AdminController < ApplicationController
   end
 
   def add_custom_fish
-    CustomFish.create custom_fish_params
+    fish = CustomFish.new custom_fish_params
+    flash.alert = fish.errors.full_messages.join("; ") unless fish.save
     redirect_to root_path
   end
 

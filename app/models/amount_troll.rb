@@ -1,4 +1,7 @@
 class AmountTroll < ApplicationRecord
+  validates :username, uniqueness: true
+  validates :amount, presence: true
+
   def self.troll(username)
     amount_troll = AmountTroll.find_by(username:)
     return nil unless amount_troll
