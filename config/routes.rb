@@ -15,7 +15,7 @@ Rails.application.routes.draw do
   post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
   delete "remove/:custom_fish_id", to: "admin#remove_custom_fish", as: "remove_custom_fish"
 
-  resources :amount_trolls, only: %i[create destroy]
+  resources :amount_trolls, :text_trolls, only: %i[create destroy]
 
   get "login", to: "login#login_form", as: "login"
   post "login", to: "login#login"

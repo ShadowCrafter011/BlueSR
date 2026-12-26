@@ -37,11 +37,13 @@ class StreamElementsController < ApplicationController
   end
 
   def repair
-    @repaired = BrokenRod.find_by(username: params[:username])&.destroy.nil?
+    @repaired = BrokenRod.exists? username: params[:username]
+    BrokenRod.find_by(username: params[:username])&.destroy
   end
 
   private
   def troll(username)
-    AmountTroll.troll(username)
+    AmountTroll.troll(username) ||
+    TextTroll.troll(username)
   end
 end

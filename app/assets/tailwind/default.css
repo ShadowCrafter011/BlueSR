@@ -1,0 +1,9 @@
+@layer components {
+    .button {
+        @apply bg-teal-600 hover:bg-teal-700 transition-colors rounded px-5 py-1 cursor-pointer;
+    }
+
+    .form-field {
+        @apply p-1 ring-0 focus:ring-0 outline-none grow border border-teal-600 rounded ps-1 min-w-0;
+    }
+}

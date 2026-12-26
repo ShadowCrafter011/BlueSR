@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_223433) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_231402) do
   create_table "amount_trolls", force: :cascade do |t|
     t.string "username"
     t.integer "amount"
@@ -34,11 +34,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_223433) do
   create_table "fish_commands", force: :cascade do |t|
     t.string "username"
     t.integer "amount"
-    t.integer "custom_fish_id", null: false
+    t.integer "custom_fish_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["custom_fish_id"], name: "index_fish_commands_on_custom_fish_id"
     t.index ["username"], name: "index_fish_commands_on_username"
+  end
+
+  create_table "text_trolls", force: :cascade do |t|
+    t.string "username"
+    t.string "answer"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   add_foreign_key "fish_commands", "custom_fishes"

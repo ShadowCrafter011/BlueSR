@@ -1,6 +1,6 @@
 <div class="flex justify-center">
     <div class="max-w-100 grow">
-        <h2 class="text-center text-2xl mt-5">Trolling chatters</h2>
+        <h2 class="text-center text-2xl mt-5">Amount trolling chatters</h2>
         <span>Inputting a username and a number will force that chatter to always catch as many fish. No matter if it's below 0 or above 99</span>
         <%= form_with model: AmountTroll.new, class: "mt-2" do |form| %>
             <div class="flex gap-2 flex-col sm:flex-row sm:px-0 px-2">
@@ -10,7 +10,7 @@
             </div>
         <% end %>
         <% if AmountTroll.count == 0 %>
-            <div class="text-center">Currently no chatters are being trolled</div>
+            <div class="text-center mt-2">Currently no chatters are being trolled</div>
         <% else %>
             <% AmountTroll.all.each do |troll| %>
                 <div class="flex justify-between gap-2 border rounded border-teal-600 p-1 mt-2">
