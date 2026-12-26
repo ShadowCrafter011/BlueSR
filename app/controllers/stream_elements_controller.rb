@@ -9,7 +9,7 @@ class StreamElementsController < ApplicationController
 
     return render "broken_rod" if BrokenRod.exists? username: params[:username]
 
-    if Random.rand <= ENV.fetch("ROD_BREAKING_CHANGE", 0.01).to_f
+    if Random.rand <= ENV.fetch("ROD_BREAKING_CHANCE", 0.01).to_f
       BrokenRod.create username: params[:username]
       return render "rod_broke"
     end
