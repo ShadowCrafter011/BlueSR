@@ -1,0 +1,2 @@
+class BrokenRod < ApplicationRecord
+end

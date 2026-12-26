@@ -6,7 +6,7 @@ class StreamElementsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "Can catch fish" do
-    assert_difference "FishCommand.count", 1 do
+    assert_difference -> { FishCommand.count + BrokenRod.count }, 1 do
       get api_fish_url(username: "egg")
       assert_response :success
     end

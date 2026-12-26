@@ -7,6 +7,13 @@ class StreamElementsController < ApplicationController
     @fish = troll(params[:username])
     return if @fish.present?
 
+    return render "broken_rod" if BrokenRod.exists? username: params[:username]
+
+    if Random.rand <= ENV.fetch("ROD_BREAKING_CHANGE", 0.01).to_f
+      BrokenRod.create username: params[:username]
+      return render "rod_broke"
+    end
+
     if Random.rand >= ENV.fetch("SPECIAL_FISH_CHANCE", 0.1).to_f
       fish_amount = Random.rand(100)
       @fish = "#{fish_amount} fish"
@@ -27,6 +34,10 @@ class StreamElementsController < ApplicationController
       .group(:username)
       .order("total_amount DESC")
       .first
+  end
+
+  def repair
+    @repaired = BrokenRod.find_by(username: params[:username])&.destroy.nil?
   end
 
   private
