@@ -6,6 +6,6 @@ one:
   custom_fish: one
 
 two:
-  username: MyString
+  username: MyString2
   amount: 1
   custom_fish: two

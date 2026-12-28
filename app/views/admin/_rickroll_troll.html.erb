@@ -1,0 +1,23 @@
+<hr class="my-2 text-teal-600">
+<h2 class="text-center text-2xl">Rickroll</h2>
+<span>Each fish is the next word of the rickroll lyrics</span>
+
+<%= form_with model: RickrollTroll.new do |form| %>
+    <div class="flex gap-2 mt-2">
+        <%= form.text_field :username, class: "form-field grow", placeholder: "Username", tabindex: 1 %>
+        <%= form.submit value: "Save", class: "button", tabindex: 2 %>
+    </div>
+<% end %>
+
+<% if RickrollTroll.count == 0 %>
+    <div class="text-center mt-2">Currently no chatters are being trolled</div>
+<% else %>
+    <% RickrollTroll.all.each do |troll| %>
+        <div class="flex gap-2 form-field mt-2">
+            <div class="grow truncate" title="<%= troll.username%> next word is <%= troll.next_word %>"><%= troll.username %> <span class="text-gray-400">next word is <%=  troll.next_word %></span></div>
+            <%= link_to rickroll_troll_path(troll), data: { turbo_method: :delete } do %>
+                <%= image_tag "recycle-bin.png", width: "24p" %>
+            <% end %>
+        </div>
+    <% end %>
+<% end %>

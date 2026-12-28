@@ -1,0 +1,2 @@
+module RickrollTrollsHelper
+end

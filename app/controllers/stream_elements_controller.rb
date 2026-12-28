@@ -44,6 +44,7 @@ class StreamElementsController < ApplicationController
   private
   def troll(username)
     AmountTroll.troll(username) ||
-    TextTroll.troll(username)
+    TextTroll.troll(username) ||
+    RickrollTroll.troll(username)
   end
 end

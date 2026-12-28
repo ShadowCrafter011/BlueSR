@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_231402) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_102646) do
   create_table "amount_trolls", force: :cascade do |t|
     t.string "username"
     t.integer "amount"
@@ -23,6 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_231402) do
     t.string "username"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["username"], name: "index_broken_rods_on_username", unique: true
   end
 
   create_table "custom_fishes", force: :cascade do |t|
@@ -41,11 +42,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_231402) do
     t.index ["username"], name: "index_fish_commands_on_username"
   end
 
+  create_table "rickroll_trolls", force: :cascade do |t|
+    t.string "username"
+    t.integer "offset", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["username"], name: "index_rickroll_trolls_on_username", unique: true
+  end
+
+  create_table "rickrolls", force: :cascade do |t|
+    t.string "word"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "text_trolls", force: :cascade do |t|
     t.string "username"
     t.string "answer"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["username"], name: "index_text_trolls_on_username", unique: true
   end
 
   add_foreign_key "fish_commands", "custom_fishes"
