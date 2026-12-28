@@ -1,5 +1,5 @@
 class TextTroll < ApplicationRecord
-  validates :username, uniqueness: true
+  validates :username, presence: true, uniqueness: true
   validates :answer, presence: true
 
   def self.troll(username)

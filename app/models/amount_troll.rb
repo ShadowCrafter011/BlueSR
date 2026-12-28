@@ -1,5 +1,5 @@
 class AmountTroll < ApplicationRecord
-  validates :username, uniqueness: true
+  validates :username, presence: true, uniqueness: true
   validates :amount, presence: true
 
   def self.troll(username)
