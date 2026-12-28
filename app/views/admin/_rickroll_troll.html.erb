@@ -4,8 +4,8 @@
 
 <%= form_with model: RickrollTroll.new do |form| %>
     <div class="flex gap-2 mt-2">
-        <%= form.text_field :username, class: "form-field grow", placeholder: "Username", tabindex: 1 %>
-        <%= form.submit value: "Save", class: "button", tabindex: 2 %>
+        <%= form.text_field :username, class: "form-field grow", placeholder: "Username" %>
+        <%= form.submit value: "Save", class: "button" %>
     </div>
 <% end %>
 
