@@ -67,7 +67,8 @@ namespace :rickroll do
   Never gonna say goodbye
   Never gonna tell a lie and hurt you"""
 
-    lyrics.sub("\n", " ")
+    lyrics.gsub!("\n", " ")
+    lyrics.gsub!(/[\.\(\)\,]/, "")
     for word in lyrics.split(" ") do
       next if word.nil? || word == ""
       Rickroll.create word: word.downcase
