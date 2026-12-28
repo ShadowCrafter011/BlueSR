@@ -1,4 +1,6 @@
 class TextTrollsController < ApplicationController
+  before_action :require_login!
+
   def create
     text_troll = TextTroll.new text_troll_params
     flash.alert = text_troll.errors.full_messages.join("; ") unless text_troll.save

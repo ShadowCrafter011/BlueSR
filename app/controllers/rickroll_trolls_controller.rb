@@ -1,4 +1,6 @@
 class RickrollTrollsController < ApplicationController
+  before_action :require_login!
+
   def create
     rickroll_troll = RickrollTroll.new rickroll_troll_params
     flash.alert = rickroll_troll.errors.full_messages.join("; ") unless rickroll_troll.save
