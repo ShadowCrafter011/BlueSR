@@ -2,6 +2,8 @@ class RickrollTroll < ApplicationRecord
   validates :username, presence: true, uniqueness: true
   validates :offset, presence: true
 
+  before_action :require_login!
+
   def self.troll(username)
     troll = RickrollTroll.find_by(username:)
     return unless troll.present?
