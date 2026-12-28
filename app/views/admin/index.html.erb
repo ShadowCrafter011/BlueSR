@@ -1,4 +1,13 @@
-<h1 class="text-center text-3xl mt-5">Fih</h1>
+<h1 class="text-center text-3xl mt-5">Fih currently 
+  <% if Setting.fishing_enabled %>
+    enabled
+  <% else %>
+    disabled
+  <% end %>
+</h1>
+<div class="flex justify-center">
+  <%= link_to "Toggle fishing", toggle_fishing_path, data: { turbo_method: :patch }, class: "button" %>
+</div>
 <h3 class="text-center text-xl mt-2">Does not update in real time (maybe soon though)</h3>
 <h3 class="text-center text-xl mt-2 text-red-600"><%= alert %></h3>
 <div class="flex justify-center mt-2">

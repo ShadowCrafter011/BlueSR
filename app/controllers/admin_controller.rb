@@ -20,6 +20,11 @@ class AdminController < ApplicationController
     redirect_to root_path
   end
 
+  def toggle_fishing
+    Setting.fishing_enabled = !Setting.fishing_enabled
+    redirect_to root_path
+  end
+
   def custom_fish_params
     params.require(:custom_fish).permit(:answer)
   end

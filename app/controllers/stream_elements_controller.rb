@@ -2,7 +2,9 @@ class StreamElementsController < ApplicationController
   def fish
     return head :no_content if [ "$(sender)", "$(sender))", "$" ].include?(params[:username])
 
-    return render text: "No username provided" unless params[:username].present?
+    return render :no_username unless params[:username].present?
+
+    return render :fishing_disabled unless Setting.fishing_enabled
 
     @fish = troll(params[:username])
     return if @fish.present?

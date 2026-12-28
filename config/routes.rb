@@ -14,6 +14,7 @@ Rails.application.routes.draw do
 
   post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
   delete "remove/:custom_fish_id", to: "admin#remove_custom_fish", as: "remove_custom_fish"
+  patch "setting/fishing/toggle", to: "admin#toggle_fishing", as: "toggle_fishing"
 
   resources :amount_trolls, :text_trolls, :rickroll_trolls, only: %i[create destroy]
 

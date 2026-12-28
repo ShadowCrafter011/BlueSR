@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_28_102646) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_114424) do
   create_table "amount_trolls", force: :cascade do |t|
     t.string "username"
     t.integer "amount"
@@ -54,6 +54,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_28_102646) do
     t.string "word"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "settings", force: :cascade do |t|
+    t.string "var", null: false
+    t.text "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["var"], name: "index_settings_on_var", unique: true
   end
 
   create_table "text_trolls", force: :cascade do |t|
