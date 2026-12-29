@@ -27,5 +27,6 @@ Rails.application.routes.draw do
     get "total", to: "stream_elements#total"
     get "top", to: "stream_elements#top"
     get "repair", to: "stream_elements#repair"
+    get "myfish", to: "stream_elements#my_fish"
   end
 end

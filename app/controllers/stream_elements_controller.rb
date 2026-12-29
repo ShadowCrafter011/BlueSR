@@ -43,6 +43,12 @@ class StreamElementsController < ApplicationController
     BrokenRod.find_by(username: params[:username])&.destroy
   end
 
+  def my_fish
+    normal_fish = FishCommand.where(username: params[:username], custom_fish: CustomFish.first)
+    @unique_fish = FishCommand.where(username: params[:username]).count - normal_fish.count
+    @normal_fish = normal_fish.sum(:amount)
+  end
+
   private
   def troll(username)
     AmountTroll.troll(username) ||
