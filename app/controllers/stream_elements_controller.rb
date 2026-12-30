@@ -9,20 +9,25 @@ class StreamElementsController < ApplicationController
     @fish = troll(params[:username])
     return if @fish.present?
 
-    return render "broken_rod" if BrokenRod.exists? username: params[:username]
+    # return render "broken_rod" if BrokenRod.exists? username: params[:username]
 
-    if Random.rand <= ENV.fetch("ROD_BREAKING_CHANCE", 0.01).to_f
-      BrokenRod.create username: params[:username]
-      return render "rod_broke"
+    # if Random.rand < ENV.fetch("ROD_BREAKING_CHANCE", 0.01).to_f
+    #   BrokenRod.create username: params[:username]
+    #   return render "rod_broke"
+    # end
+
+    if Random.rand < ENV.fetch("LEGENDARY_FISH_CHANCE", 1 / 10_000).to_f
+      FishCommand.create(username: params[:username], amount: 1, custom_fish: CustomFish.legendary_fish)
+      return render "legendary"
     end
 
-    if Random.rand >= ENV.fetch("SPECIAL_FISH_CHANCE", 0.1).to_f
+    if Random.rand > ENV.fetch("SPECIAL_FISH_CHANCE", 0.1).to_f
       fish_amount = Random.rand(100)
       @fish = "#{fish_amount} fish"
-      FishCommand.create(username: params[:username], amount: fish_amount, custom_fish: CustomFish.first)
+      FishCommand.create(username: params[:username], amount: fish_amount, custom_fish: CustomFish.default_fish)
     else
-      random_offset = Random.rand(CustomFish.count - 1) + 1
-      custom_fish = CustomFish.order(id: :asc).offset(random_offset).first
+      random_offset = Random.rand(CustomFish.custom.count)
+      custom_fish = CustomFish.custom.order(id: :asc).offset(random_offset).limit(1).first
       FishCommand.create(username: params[:username], amount: 1, custom_fish:)
       @fish = custom_fish.answer
     end
@@ -44,9 +49,11 @@ class StreamElementsController < ApplicationController
   end
 
   def my_fish
-    normal_fish = FishCommand.where(username: params[:username], custom_fish: CustomFish.first)
-    @unique_fish = FishCommand.where(username: params[:username]).count - normal_fish.count
-    @normal_fish = normal_fish.sum(:amount)
+    user_fish = FishCommand.where(username: params[:username])
+
+    @normal_fish = user_fish.by_fish_type(:default).sum(:amount)
+    @unique_fish = user_fish.by_fish_type(:custom).count
+    @legendary_fish = user_fish.by_fish_type(:legendary).count
   end
 
   private

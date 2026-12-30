@@ -7,4 +7,5 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-CustomFish.create id: 1, answer: "%s"
+CustomFish.create id: 1, answer: "default", fish_type: :default
+CustomFish.create answer: "Blueviathan", fish_type: :legendary
