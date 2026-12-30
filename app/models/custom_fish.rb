@@ -2,10 +2,14 @@ class CustomFish < ApplicationRecord
   has_many :fish_commands
   validates :answer, presence: true
 
-  enum :fish_type, [ :custom, :default, :legendary ]
+  enum :fish_type, {
+    default: 0,
+    legendary: 1,
+    custom: 2
+  }
 
   scope :ordered_fish, -> {
-    order(:fish_type, created_at: :desc)
+    order(:fish_type, :created_at)
   }
 
   def can_remove?

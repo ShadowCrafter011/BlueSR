@@ -6,7 +6,7 @@
         <%= form.text_field :answer, placeholder: "Type here to add a custom fish", class: "ring-0 focus:ring-0 outline-none grow border border-teal-600 rounded ps-1" %>
         <%= form.submit value: "Save", class: "bg-teal-600 hover:bg-teal-700 transition-colors rounded px-5 py-1 cursor-pointer" %>
       <% end %>
-      <% CustomFish.order(id: :asc).each do |fish| %>
+      <% CustomFish.ordered_fish.each do |fish| %>
         <div class="border rounded px-1 py-1 border-teal-600">
           <div class="flex justify-center gap-2">
             <span class="grow text-center" title="<%= fish.answer %>"><%= fish.answer %> <span class="text-gray-400">fished <%= fish.fish_commands.count %> times</span></span>
