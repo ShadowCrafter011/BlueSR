@@ -16,7 +16,7 @@ class StreamElementsController < ApplicationController
     #   return render "rod_broke"
     # end
 
-    if Random.rand < ENV.fetch("LEGENDARY_FISH_CHANCE", 1 / 10_000).to_f
+    if Random.rand < ENV.fetch("LEGENDARY_FISH_CHANCE", 1.0 / 10_000).to_f
       FishCommand.create(username: params[:username], amount: 1, custom_fish: CustomFish.legendary_fish)
       return render "legendary"
     end
