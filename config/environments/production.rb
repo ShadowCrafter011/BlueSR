@@ -81,7 +81,9 @@ Rails.application.configure do
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   config.hosts = [
-    "blue.skyrising.ch"
+    "blue.skyrising.ch",
+    "bluesr.net",
+    "www.bluesr.net"
   ]
   #
   # Skip DNS rebinding protection for the default health check endpoint.
