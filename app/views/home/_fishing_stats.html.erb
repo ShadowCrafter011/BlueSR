@@ -1,20 +1,32 @@
 <div class="mx-2 md:mx-10 text-center">
     🎣 You have fished up <%= total_fish user %> normal fish 🐟 <%= unique_fish user %> unique fish <img src="icon.png" alt="water tokk" class="inline" width="20px"> and <%= legendary_fish user %> legendary fish 🎣
 
-    <h2 class="mt-2">Special fish</h2>
-    <div class="mx-2 md:mx-10 text-center">
-        <% custom_fish_counts(user).each do |answer, count| %>
-            <span class="me-5">
-                <% unless answer == "bluesrFish" %>
-                    <%= answer %>:
-                <% else %>
-                    <img src="icon.png" alt="water tokk" class="inline" width="20px">: 
-                <% end %>
-                <%= count %>
-            </span>
-        <% end %>
-    </div>
-
     <h2 class="mt-5">When can you fish again?</h2>
     <h2 data-controller="countdown" data-countdown-last-fished-value="<%= last_fished user %>" data-countdown-cooldown-value="<%= ENV.fetch("FISHING_COOLDOWN", 600) %>"></h2>
+
+    <h2 class="mt-2">Special fish</h2>
+    <div class="mx-2 md:mx-10 flex justify-center">
+        <div class="rounded border border-teal-600">
+            <table class="table-auto border-collapse">
+                <thead>
+                    <tr>
+                        <th>Custom fish</th>
+                        <th class="pe-1">Times fished</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% custom_fish_counts(user).each do |answer, count| %>
+                        <tr class="text-start border-t border-teal-600">
+                            <% unless answer == "bluesrFish" %>
+                                <td class="ps-1"><%= answer %></td>
+                            <% else %>
+                                <td class="ps-1"><img src="icon.png" alt="water tokk" class="inline" width="20px"></td> 
+                            <% end %>
+                            <td class="text-center"><%= count %></td>
+                        </tr>
+                    <% end %>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>

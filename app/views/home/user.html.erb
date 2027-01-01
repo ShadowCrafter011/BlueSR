@@ -1,4 +1,5 @@
 <h1>Welcome to your fishing page <%= params[:username] %></h1>
+<h2>Not <%= params[:username] %>? Look for your stats <%= link_to "here", root_path %></h2>
 
 <div class="mx-2 md:mx-10 text-center my-5">
   This page updates in real time
@@ -9,6 +10,3 @@
 <%= turbo_frame_tag "fishing_stats" do %>
   <%= render "fishing_stats", user: params[:username] %>
 <% end %>
-
-<h1 class="mb-2">Are you not <%= params[:username] %>?</h1>
-<%= render "user_lookup" %>
