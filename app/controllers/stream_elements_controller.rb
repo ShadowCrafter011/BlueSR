@@ -1,4 +1,6 @@
 class StreamElementsController < ApplicationController
+  before_action :require_token!
+
   def fish
     return head :no_content if [ "$(sender)", "$(sender))", "$" ].include?(params[:username])
 
@@ -56,10 +58,21 @@ class StreamElementsController < ApplicationController
     @legendary_fish = user_fish.by_fish_type(:legendary).count
   end
 
+  def fish_time
+    fish_cooldown = ENV.fetch("FISH_COOLDOWN", 600).to_i
+    last_fish = FishCommand.order(created_at: :desc).where(username: params[:username]).first
+    @can_fish = Time.now - last_fish.created_at > fish_cooldown.seconds
+    @cooldown = fish_cooldown.seconds - Time.now + last_fish.created_at
+  end
+
   private
   def troll(username)
     AmountTroll.troll(username) ||
     TextTroll.troll(username) ||
     RickrollTroll.troll(username)
+  end
+
+  def require_token!
+    render "unauthorized" unless params[:token] == Rails.application.credentials.dig(:api, :token)
   end
 end
