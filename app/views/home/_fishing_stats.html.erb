@@ -2,5 +2,5 @@
     🎣 You have fished up <%= total_fish user %> normal fish 🐟 <%= unique_fish user %> unique fish bluesrFish and <%= legendary_fish user %> legendary fish 🎣
 
     <h2 class="mt-5">When can you fish again?</h2>
-    <h2 data-controller="countdown" data-countdown-time-left-value="<%= time_left user %>"></h2>
+    <h2 data-controller="countdown" data-countdown-last-fished-value="<%= last_fished user %>" data-countdown-cooldown-value="<%= ENV.fetch("FISHING_COOLDOWN", 600) %>"></h2>
 </div>

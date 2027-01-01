@@ -11,10 +11,9 @@ module HomeHelper
     fish_type_count(username, :legendary)
   end
 
-  def time_left(username)
-    fish_cooldown = ENV.fetch("FISH_COOLDOWN", 600)
+  def last_fished(username)
     fishes = FishCommand.order(created_at: :desc).where(username:)
-    (fish_cooldown.seconds - (Time.now - fishes.first.created_at).seconds).ceil
+    fishes.first.created_at.to_i
   end
 
   private
