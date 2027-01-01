@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_123634) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_124707) do
   create_table "amount_trolls", force: :cascade do |t|
     t.string "username"
     t.integer "amount"
@@ -30,7 +30,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_123634) do
     t.string "answer"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "fish_type", default: 0
+    t.integer "fish_type", default: 2
   end
 
   create_table "fish_commands", force: :cascade do |t|
