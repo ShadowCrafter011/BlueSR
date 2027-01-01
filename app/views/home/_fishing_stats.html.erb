@@ -5,7 +5,11 @@
     <div class="mx-2 md:mx-10 text-center">
         <% custom_fish_counts(user).each do |answer, count| %>
             <span class="me-5">
-                <%= answer %>:
+                <% unless answer == "bluesrFish" %>
+                    <%= answer %>:
+                <% else %>
+                    <img src="icon.png" alt="water tokk" class="inline" width="20px">: 
+                <% end %>
                 <%= count %>
             </span>
         <% end %>
