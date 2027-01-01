@@ -1,6 +1,16 @@
 <div class="mx-2 md:mx-10 text-center">
     🎣 You have fished up <%= total_fish user %> normal fish 🐟 <%= unique_fish user %> unique fish <img src="icon.png" alt="water tokk" class="inline" width="20px"> and <%= legendary_fish user %> legendary fish 🎣
 
+    <h2 class="mt-2">Special fish</h2>
+    <div class="mx-2 md:mx-10 text-center">
+        <% custom_fish_counts(user).each do |answer, count| %>
+            <span class="me-5">
+                <%= answer %>:
+                <%= count %>
+            </span>
+        <% end %>
+    </div>
+
     <h2 class="mt-5">When can you fish again?</h2>
     <h2 data-controller="countdown" data-countdown-last-fished-value="<%= last_fished user %>" data-countdown-cooldown-value="<%= ENV.fetch("FISHING_COOLDOWN", 600) %>"></h2>
 </div>
