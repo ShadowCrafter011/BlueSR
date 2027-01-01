@@ -7,7 +7,7 @@ class AdminController < ApplicationController
   def add_custom_fish
     fish = CustomFish.new custom_fish_params
     flash.alert = fish.errors.full_messages.join("; ") unless fish.save
-    redirect_to root_path
+    redirect_to admin_root_path
   end
 
   def remove_custom_fish
@@ -17,12 +17,12 @@ class AdminController < ApplicationController
       fish.destroy
     end
 
-    redirect_to root_path
+    redirect_to admin_root_path
   end
 
   def toggle_fishing
     Setting.fishing_enabled = !Setting.fishing_enabled
-    redirect_to root_path
+    redirect_to admin_root_path
   end
 
   def custom_fish_params

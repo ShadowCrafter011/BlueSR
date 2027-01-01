@@ -10,17 +10,19 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root "admin#index"
+  scope :admin do
+    get "/", to: "admin#index", as: "admin_root"
 
-  post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
-  delete "remove/:custom_fish_id", to: "admin#remove_custom_fish", as: "remove_custom_fish"
-  patch "setting/fishing/toggle", to: "admin#toggle_fishing", as: "toggle_fishing"
+    post "add", to: "admin#add_custom_fish", as: "add_custom_fish"
+    delete "remove/:custom_fish_id", to: "admin#remove_custom_fish", as: "remove_custom_fish"
+    patch "setting/fishing/toggle", to: "admin#toggle_fishing", as: "toggle_fishing"
 
-  resources :amount_trolls, :text_trolls, :rickroll_trolls, only: %i[create destroy]
+    resources :amount_trolls, :text_trolls, :rickroll_trolls, only: %i[create destroy]
 
-  get "login", to: "login#login_form", as: "login"
-  post "login", to: "login#login"
-  delete "logout", to: "login#logout", as: "logout"
+    get "login", to: "login#login_form", as: "login"
+    post "login", to: "login#login"
+    delete "logout", to: "login#logout", as: "logout"
+  end
 
   scope "api", defaults: { format: :text } do
     get "fish", to: "stream_elements#fish", as: "api_fish"

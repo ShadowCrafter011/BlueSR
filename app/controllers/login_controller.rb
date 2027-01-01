@@ -11,7 +11,7 @@ class LoginController < ApplicationController
   def login
     if params[:password] == Rails.application.credentials.dig(:admin, :password)
       session[:logged_in] = "1"
-      redirect_to root_path
+      redirect_to admin_root_path
     else
       flash.now.alert = "Password seems to be wrong please try again"
       render :login_form, status: :unprocessable_entity

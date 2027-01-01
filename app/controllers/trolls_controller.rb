@@ -6,12 +6,12 @@ class TrollsController < ApplicationController
     unless record.save
       flash.alert = record.errors.full_messages.join("; ")
     end
-    redirect_to root_path
+    redirect_to admin_root_path
   end
 
   def destroy
     model_class.find(params[:id]).destroy
-    redirect_to root_path
+    redirect_to admin_root_path
   end
 
   private
