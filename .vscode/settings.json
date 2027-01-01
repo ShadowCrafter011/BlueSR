@@ -4,5 +4,12 @@
         "fullTestDiscovery": true
     },
     "rubyLsp.pullDiagnosticsOn": "change",
-    "rubyLsp.formatter": "rubocop"
+    "rubyLsp.formatter": "rubocop",
+    "tailwindCSS.experimental.classRegex": [
+        "class:\\s*\"([^\"]*)\"",
+        "class:\\s*'([^']*)'"
+    ],
+    "emmet.includeLanguages": {
+        "erb": "html"
+    }
 }

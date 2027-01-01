@@ -10,6 +10,11 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
+
+  root "home#index"
+  get "user", to: "home#user", as: "user"
+  get "topfisher", to: "home#top_fisher", as: "top_fisher"
+
   scope :admin do
     get "/", to: "admin#index", as: "admin_root"
 

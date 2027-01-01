@@ -1,0 +1,9 @@
+<turbo-frame id="topfisher">
+    <div class="mx-2 md:mx-10 text-center">
+        <% if @top_fisher.present? %>
+            🎣 The current top fisher is <span class="font-bold"><%= @top_fisher.username %></span> with <%= @top_fisher.total_amount %> fish caught! 🎣
+        <% else %>
+            Currently there is no top fisher
+        <% end %>
+    </div>
+</turbo-frame>

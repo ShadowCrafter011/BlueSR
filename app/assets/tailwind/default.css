@@ -1,6 +1,6 @@
 @layer components {
     .button {
-        @apply bg-teal-600 hover:bg-teal-700 transition-colors rounded px-5 py-1 cursor-pointer;
+        @apply text-white no-underline bg-teal-600 hover:bg-teal-700 transition-colors rounded px-5 py-1 cursor-pointer;
     }
 
     .form-field {

@@ -1,0 +1,21 @@
+@layer base {
+    h1 {
+        @apply text-3xl text-center my-5;
+    }
+
+    h2 {
+        @apply text-2xl text-center;
+    }
+
+    h3 {
+        @apply text-xl text-center;
+    }
+
+    a {
+        @apply text-teal-600 hover:text-teal-700 transition-colors underline;
+    }
+
+    p {
+        @apply mt-2;
+    }
+}

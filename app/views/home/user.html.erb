@@ -1,0 +1,11 @@
+<h1>Welcome to your fishing page <%= params[:username] %></h1>
+
+<div class="mx-2 md:mx-10 text-center my-5">
+  This page updates in real time
+</div>
+
+<%= turbo_stream_from params[:username], :fishing_stats %>
+
+<%= turbo_frame_tag "fishing_stats" do %>
+  <%= render "fishing_stats", user: params[:username] %>
+<% end %>

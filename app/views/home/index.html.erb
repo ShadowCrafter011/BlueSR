@@ -1,0 +1,27 @@
+<h1>BlueSR fishing</h1>
+
+<div class="mx-2 md:mx-10 text-center">
+    <p>
+        Hello it is I ShadowCrafterSR :) Yes I have bought <a href="https://bluesr.net">https://bluesr.net</a>, no Blue did not ask me to do this, yes if Blue wants I will transfer the domain to him for free.
+    </p>
+    <p>
+        For now it is used as a tracker for the !fish command in Twitch chat. I've moved the !myfish, !topfisher and !totalfish command here to prevent spam in the chat.
+    </p>
+</div>
+
+<hr class="mx-2 md:mx-10 my-5 text-teal-700">
+
+<h2>Top fisher</h2>
+<turbo-frame id="topfisher" src="<%= top_fisher_path %>" data-controller="reload" data-reload-timeout-value="<%= @top_fisher_refresh %>"></turbo-frame>
+
+<hr class="mx-2 md:mx-10 my-5 text-teal-700">
+
+<h2>Username lookup</h2>
+<div class="mx-2 md:mx-10 text-center">
+    Input your twitch display name here to see your total fish. Capitalization matters
+    <%= form_with url: user_path, method: :get do |form| %>
+        <%= form.text_field :username, class: "form-field md:min-w-100", placeholder: "Your awesome username here" %>
+        <%= form.submit value: "Search", class: "button" %>
+    <% end %>
+    <span class="text-red-600"><%= alert %></span>
+</div>

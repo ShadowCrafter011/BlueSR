@@ -25,7 +25,9 @@
   <body class="bg-zinc-800 text-white min-h-full">
     <%= yield %>
   </body>
-  <footer class="flex justify-center my-5">
-    <a href="https://www.flaticon.com/free-icons/dustbin" title="dustbin icons" class="text-teal-600 hover:text-teal-700 transition-colors">Dustbin icons created by graphicmall - Flaticon</a>
-  </footer>
+  <% unless controller_name == "home" %>
+    <footer class="flex justify-center my-5">
+      <a href="https://www.flaticon.com/free-icons/dustbin" title="dustbin icons" class="text-teal-600 hover:text-teal-700 transition-colors">Dustbin icons created by graphicmall - Flaticon</a>
+    </footer>
+  <% end %>
 </html>
