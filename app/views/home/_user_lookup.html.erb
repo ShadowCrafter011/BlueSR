@@ -1,0 +1,8 @@
+<div class="mx-2 md:mx-10 text-center">
+    Input your twitch display name here to see your total fish. Capitalization matters
+    <%= form_with url: user_path, method: :get do |form| %>
+        <%= form.text_field :username, class: "form-field md:min-w-100", placeholder: "Your awesome username here" %>
+        <%= form.submit value: "Search", class: "button" %>
+    <% end %>
+    <span class="text-red-600"><%= alert %></span>
+</div>

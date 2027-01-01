@@ -9,3 +9,6 @@
 <%= turbo_frame_tag "fishing_stats" do %>
   <%= render "fishing_stats", user: params[:username] %>
 <% end %>
+
+<h1 class="mb-2">Are you not <%= params[:username] %>?</h1>
+<%= render "user_lookup" %>

@@ -1,14 +1,6 @@
 class HomeController < ApplicationController
   def index
-    @top_fisher_refresh = ENV.fetch("TOP_FISHER_REFRESH_TIMEOUT", 300)
-  end
-
-  def top_fisher
-    @top_fisher = FishCommand.select("username, SUM(amount) AS total_amount")
-      .group(:username)
-      .order("total_amount DESC")
-      .first
-    render layout: false
+    @top_fisher = FishCommand.top_fisher
   end
 
   def user
